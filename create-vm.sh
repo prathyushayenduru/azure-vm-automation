@@ -18,7 +18,7 @@ VM_CREATED=false
 cleanup() {
     exit_code=$?
 
-    if [[ "$VM_CREATED" == "true" ]]; then
+    if [ "$VM_CREATED" == "true" ]; then
         echo "Checking whether VM needs emergency deallocation..."
 
         az vm deallocate \

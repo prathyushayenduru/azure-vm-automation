@@ -5,7 +5,7 @@ set -euo pipefail
 
 # Azure configuration
 RG="VM-Automation-RG1"
-LOCATION="centralindia"
+LOCATION="southindia"
 VNET="VM-Automation-VNet"
 SUBNET="VM-Subnet"
 VM="Automation-Linux-VM1"

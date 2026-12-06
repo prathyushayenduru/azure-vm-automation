@@ -50,7 +50,7 @@ pipeline {
     credentialsId: 'Gmailapp',
     usernameVariable: 'SMTP_USER',
     passwordVariable: 'SMTP_PASS'
-)          string(credentialsId: 'mail-to', variable: 'MAIL_TO')
+),        string(credentialsId: 'mail-to', variable: 'MAIL_TO')
                 ]) {
                     sh '''
                         set +x

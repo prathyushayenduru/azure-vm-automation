@@ -22,11 +22,11 @@ pipeline {
         stage('Azure Authentication') {
             steps {
                 withCredentials([
-                    string(credentialsId: 'azure-client-id', variable: 'AZURE_CLIENT_ID'),
-                    string(credentialsId: 'azure-client-secret', variable: 'AZURE_CLIENT_SECRET'),
-                    string(credentialsId: 'azure-tenant-id', variable: 'AZURE_TENANT_ID'),
-                    string(credentialsId: 'azure-subscription-id', variable: 'AZURE_SUBSCRIPTION_ID')
-                ]) {
+    string(credentialsId: 'appId', variable: 'AZURE_CLIENT_ID'),
+    string(credentialsId: 'password', variable: 'AZURE_CLIENT_SECRET'),
+    string(credentialsId: 'tenant', variable: 'AZURE_TENANT_ID'),
+    string(credentialsId: 'azure-subscription-id', variable: 'AZURE_SUBSCRIPTION_ID')
+             ])  {
                     sh '''
                         set +x
                         az login --service-principal \
@@ -46,12 +46,11 @@ pipeline {
             steps {
                 withCredentials([
                     string(credentialsId: 'ssh-public-key', variable: 'SSH_PUBLIC_KEY'),
-                    usernamePassword(
-                        credentialsId: 'smtp-user',
-                        usernameVariable: 'SMTP_USER',
-                        passwordVariable: 'SMTP_PASS'
-                    ),
-                    string(credentialsId: 'mail-to', variable: 'MAIL_TO')
+                 usernamePassword(
+    credentialsId: 'Gmailapp',
+    usernameVariable: 'SMTP_USER',
+    passwordVariable: 'SMTP_PASS'
+)          string(credentialsId: 'mail-to', variable: 'MAIL_TO')
                 ]) {
                     sh '''
                         set +x

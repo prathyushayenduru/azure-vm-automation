@@ -13,6 +13,25 @@ VM_SIZE="Standard_D2s_v5"
 ADMIN_USER="azureuser"
 OS_DISK="${VM}-OSDisk"
 
+VM_CREATED=false
+
+cleanup() {
+    exit_code=$?
+
+    if [[ "$VM_CREATED" == "true" ]]; then
+        echo "Checking whether VM needs emergency deallocation..."
+
+        az vm deallocate \
+          --resource-group "$RG" \
+          --name "$VM" || echo "WARNING: Automatic deallocation failed."
+    fi
+
+    return "$exit_code"
+}
+
+trap cleanup EXIT
+
+
 # SSH public key must be supplied as an environment variable
 : "${SSH_PUBLIC_KEY:?Set SSH_PUBLIC_KEY before running}"
 
@@ -57,29 +76,37 @@ az vm wait \
   --created
 
 echo "VM creation completed successfully."
+VM_CREATED=true
 
 # Wait 30 seconds after creation
 sleep 30
+
 
 echo "Sending VM creation notification..."
 
 export MAIL_SUBJECT="Azure VM Created"
 export MAIL_BODY="Azure VM $VM was successfully created in $LOCATION. Resource Group: $RG. Notification sent after 30 seconds."
 
-python3 notify.py
+python3 notify.py || echo "WARNING: VM creation email failed. Continuing..."
 
 echo "Deallocating VM..."
 
-az vm deallocate \
+if az vm deallocate \
   --resource-group "$RG" \
-  --name "$VM"
+  --name "$VM"; then
 
-echo "VM deallocation completed."
+    echo "VM deallocation completed."
+    VM_CREATED=false
 
-export MAIL_SUBJECT="Azure VM Deallocated"
-export MAIL_BODY="Azure VM $VM has been successfully deallocated. Resource Group: $RG."
+    export MAIL_SUBJECT="Azure VM Deallocated"
+    export MAIL_BODY="Azure VM $VM has been successfully deallocated. Resource Group: $RG."
 
-python3 notify.py
+    python3 notify.py || echo "WARNING: VM deallocation email failed."
 
-echo "Automation completed successfully."
+else
+    echo "ERROR: VM deallocation failed."
+    exit 1
+fi
+
+echo "Automation completed."
 

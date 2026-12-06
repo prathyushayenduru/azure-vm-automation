@@ -4,11 +4,11 @@
 set -euo pipefail
 
 # Azure configuration
-RG="VM-Automation-RG1"
+RG="VM-Automation-RG2"
 LOCATION="southindia"
 VNET="VM-Automation-VNet"
 SUBNET="VM-Subnet"
-VM="Automation-Linux-VM1"
+VM="Automation-Linux-VM2"
 VM_SIZE="Standard_D2s_v5"
 ADMIN_USER="azureuser"
 OS_DISK="${VM}-OSDisk"
